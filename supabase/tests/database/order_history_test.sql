@@ -1,0 +1,50 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(21);
+insert into auth.users(id) values ('00000000-0000-4000-8000-000000000001'),('00000000-0000-4000-8000-000000000002');
+insert into public.categories(id,name,slug) values ('00000000-0000-4000-8000-000000000001','Sample','sample');
+insert into public.products(id,category_id,title,slug,short_description,description) values ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001','Sample','sample','Fixture','Synthetic product');
+insert into public.product_variants(id,product_id,sku,options,price_minor,active) values ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001','TEST-S','{"size":"S"}',100,true);
+insert into public.orders(id,customer_id,idempotency_hash,subtotal_minor,discount_minor,tax_minor,shipping_minor,total_minor)
+values ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001',repeat('a',64),100,0,0,10,110);
+insert into public.order_items(order_id,order_number,variant_id,title,sku,options,quantity,unit_price_minor,discount_minor,tax_minor,line_total_minor)
+select id,order_number,'00000000-0000-4000-8000-000000000001','Sample','TEST-S','{}',1,100,0,0,100 from public.orders where id='00000000-0000-4000-8000-000000000001';
+insert into public.order_addresses(order_id,order_number,recipient_name,phone,address_line,city,region)
+select id,order_number,'Fixture','000','Test','Test','Test' from public.orders where id='00000000-0000-4000-8000-000000000001';
+insert into public.shipments(order_id,order_number,courier,tracking_code)
+select id,order_number,'Fixture','Test' from public.orders where id='00000000-0000-4000-8000-000000000001';
+select throws_ok($$update public.orders set status='delivered',status_reason='skip' where id='00000000-0000-4000-8000-000000000001'$$,'23514',null,'no skipping');
+select throws_ok($$update public.order_items set quantity=2$$,'P0001',null,'immutable lines');
+update public.orders set status='confirmed',status_reason='confirmed' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='processing',status_reason='processing' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='packed',status_reason='packed' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='shipped',status_reason='shipped' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='delivered',status_reason='delivered' where id='00000000-0000-4000-8000-000000000001';
+select is((select status from public.payment_records where order_id='00000000-0000-4000-8000-000000000001'),'pending_collection','delivery does not collect');
+select throws_ok($$insert into public.payment_records(order_id,order_number,status,amount_minor,reference) select id,order_number,'remitted_to_store',110,'fixture' from public.orders where id='00000000-0000-4000-8000-000000000001'$$,'23514',null,'sequence');
+select throws_ok($$insert into public.payment_records(order_id,order_number,status,amount_minor,reference) select id,order_number,'collected_by_courier',109,'fixture' from public.orders where id='00000000-0000-4000-8000-000000000001'$$,'23514',null,'amount');
+insert into public.payment_records(order_id,order_number,status,amount_minor,reference) select id,order_number,'collected_by_courier',110,'fixture' from public.orders where id='00000000-0000-4000-8000-000000000001';
+select throws_ok($$insert into public.payment_records(order_id,order_number,status,amount_minor,reference) select id,order_number,'collected_by_courier',110,'fixture' from public.orders where id='00000000-0000-4000-8000-000000000001'$$,'23505',null,'replay');
+insert into public.payment_records(order_id,order_number,status,amount_minor,reference) select id,order_number,'remitted_to_store',110,'fixture' from public.orders where id='00000000-0000-4000-8000-000000000001';
+set local role anon;
+select throws_ok('select order_number from public.orders','42501',null,'anonymous denied');
+reset role;
+set local role authenticated;
+select throws_ok('select reference from public.payment_records','42501',null,'internal reference hidden');
+select throws_ok('update public.orders set status=''confirmed''','42501',null,'customer writes denied');
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
+select is((select count(order_number)::int from public.orders),1,'own orders');
+select is((select count(order_number)::int from public.order_items),1,'own order_items');
+select is((select count(order_number)::int from public.order_addresses),1,'own order_addresses');
+select is((select count(order_number)::int from public.shipments),1,'own shipments');
+select is((select count(order_number)::int from public.order_status_history),6,'own order_status_history');
+select is((select count(order_number)::int from public.payment_records),3,'own payment_records');
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
+select is((select count(order_number)::int from public.orders),0,'foreign orders');
+select is((select count(order_number)::int from public.order_items),0,'foreign order_items');
+select is((select count(order_number)::int from public.order_addresses),0,'foreign order_addresses');
+select is((select count(order_number)::int from public.shipments),0,'foreign shipments');
+select is((select count(order_number)::int from public.order_status_history),0,'foreign order_status_history');
+select is((select count(order_number)::int from public.payment_records),0,'foreign payment_records');
+select * from finish();
+rollback;

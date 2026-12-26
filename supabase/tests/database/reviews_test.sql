@@ -1,0 +1,63 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(19);
+insert into auth.users(id) values ('00000000-0000-4000-8000-000000000001'),('00000000-0000-4000-8000-000000000002');
+insert into public.categories(id,name,slug) values ('00000000-0000-4000-8000-000000000001','Sample','sample');
+insert into public.products(id,category_id,title,slug,short_description,description) values ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001','Sample','sample','Fixture','Synthetic product');
+insert into public.product_variants(id,product_id,sku,options,price_minor,active) values ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001','TEST-S','{"size":"S"}',100,true);
+insert into public.orders(id,customer_id,idempotency_hash,subtotal_minor,discount_minor,tax_minor,shipping_minor,total_minor)
+values ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001',repeat('a',64),100,0,0,10,110);
+insert into public.order_items(order_id,order_number,variant_id,title,sku,options,quantity,unit_price_minor,discount_minor,tax_minor,line_total_minor)
+select id,order_number,'00000000-0000-4000-8000-000000000001','Sample','TEST-S','{}',1,100,0,0,100 from public.orders where id='00000000-0000-4000-8000-000000000001';
+insert into public.order_addresses(order_id,order_number,recipient_name,phone,address_line,city,region)
+select id,order_number,'Fixture','000','Test','Test','Test' from public.orders where id='00000000-0000-4000-8000-000000000001';
+insert into public.shipments(order_id,order_number,courier,tracking_code)
+select id,order_number,'Fixture','Test' from public.orders where id='00000000-0000-4000-8000-000000000001';
+update public.categories set published=true;
+update public.products set primary_variant_id='00000000-0000-4000-8000-000000000001',published_at=now();
+set local role anon;
+select throws_ok('select * from public.reviews','42501',null,'private table');
+select throws_ok($$select public.customer_review('submit','sample',5,'Excellent sleeves')$$,'42501',null,'no guest reviews');
+set local role authenticated;
+set local request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001"}';
+select is(public.customer_review('submit','sample',5,'Excellent sleeves'),'unverified','delivery required');
+reset role;
+update public.orders set status='confirmed',status_reason='confirmed' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='processing',status_reason='processing' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='packed',status_reason='packed' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='shipped',status_reason='shipped' where id='00000000-0000-4000-8000-000000000001';
+update public.orders set status='delivered',status_reason='delivered' where id='00000000-0000-4000-8000-000000000001';
+insert into public.staff_roles(name) values('Reviewer');
+insert into public.staff_memberships(user_id,role_id) select '00000000-0000-4000-8000-000000000002',id from public.staff_roles;
+insert into public.staff_permissions(role_id,permission) select id,'admin.access' from public.staff_roles;
+set local role authenticated;
+set local request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal2"}';
+
+select is(public.customer_review('submit','sample',5,'Excellent sleeves'),'unverified','other customer cannot submit');
+select throws_ok($$select public.moderate_reviews('queue')$$,'42501',null,'no permission');
+reset role;
+insert into public.staff_permissions(role_id,permission) select id,'reviews.manage' from public.staff_roles;
+set local role authenticated;
+set local request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1"}';
+select throws_ok($$select public.moderate_reviews('queue')$$,'42501',null,'MFA required');
+set local request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001"}';
+select is(public.customer_review('submit','sample',6,'Excellent sleeves'),'invalid','rating bounded');
+select is(public.customer_review('submit','sample',5,'Visit https://example.invalid'),'invalid','spam blocked');
+select is(public.customer_review('submit','sample',5,'Excellent sleeves'),'submitted','purchase verified');
+select is(public.customer_review('submit','sample',5,'Excellent sleeves'),'duplicate','one per product');
+select is(public.product_reviews('sample')->>'count','0','pending hidden');
+set local request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal2"}';
+do $$begin perform set_config('test.review',public.moderate_reviews('queue')#>>'{0,id}',true);end$$;
+select is(public.moderate_reviews('approved',current_setting('test.review')::uuid,'pending'),'"ok"'::jsonb,'approve');
+select is(public.moderate_reviews('rejected',current_setting('test.review')::uuid,'pending'),'"stale"'::jsonb,'stale');
+set local role anon;
+select is(public.product_reviews('sample')->>'count','1','visible');
+select ok(not (public.product_reviews('sample')#>'{rows,0}' ?| array['customer_id','order_id']),'public privacy');
+set local role authenticated;
+select is(public.customer_review('report','sample',null,null,current_setting('test.review')::uuid),'reported','report');
+select is(public.moderate_reviews('rejected',current_setting('test.review')::uuid,'reported'),'"ok"'::jsonb,'reject');
+select is(public.product_reviews('sample')->>'count','0','removed from public');
+reset role;
+select is((select count(*) from public.staff_access_audit where entity='review'),2::bigint,'moderation audit');
+select * from finish();
+rollback;

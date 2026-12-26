@@ -1,0 +1,49 @@
+{
+  "name": "store",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "preview:garments": "node tests/database/checkout-preview.mjs --garments",
+    "worker:check": "node --env-file-if-exists=.env.worker.local scripts/event-worker.mjs --check",
+    "worker:once": "node --env-file-if-exists=.env.worker.local scripts/event-worker.mjs",
+    "start": "next start",
+    "build": "next build",
+    "lint": "eslint src tests playwright.config.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:restore": "node tests/database/run.mjs --restore",
+    "test:offline": "node tests/offline/money.test.mjs && node tests/offline/tap.test.mjs",
+    "test:db:local": "npm install --prefix tests/database --ignore-scripts --no-audit --no-fund && node tests/database/run.mjs",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check src tests playwright.config.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.8.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

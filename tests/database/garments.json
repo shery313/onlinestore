@@ -1,0 +1,506 @@
+{
+  "coupon": {
+    "code": "SOLEN500",
+    "amountMinor": 50000,
+    "minimumMinor": 300000
+  },
+  "featured": ["TR", "RK", "LS", "WT"],
+  "products": [
+    {
+      "code": "TR",
+      "category": "Outerwear",
+      "department": "Women",
+      "title": "Belted Trench Coat",
+      "slug": "belted-trench-coat",
+      "priceMinor": 1280000,
+      "description": "An easy double-breasted coat with wide lapels, adjustable cuffs and a detachable waist tie. Layer it over a light sweater or wear it open with a pressed shirt.",
+      "colors": [
+        {
+          "name": "Camel",
+          "image": "piece0",
+          "stock": {
+            "S": 5,
+            "M": 12,
+            "L": 8,
+            "XL": 3
+          }
+        },
+        {
+          "name": "Espresso",
+          "image": "trench-espresso",
+          "stock": {
+            "S": 5,
+            "M": 12,
+            "L": 9,
+            "XL": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": "RK",
+      "category": "Knitwear",
+      "department": "Women",
+      "title": "Ribbed Knit Sweater",
+      "slug": "ribbed-knit-sweater",
+      "priceMinor": 650000,
+      "description": "A textured crew neck with a relaxed shoulder, deep cuffs and a softly ribbed hem. The slightly boxy shape sits neatly over high-rise trousers.",
+      "colors": [
+        {
+          "name": "Oat",
+          "image": "piece1",
+          "stock": {
+            "S": 6,
+            "M": 11,
+            "L": 9,
+            "XL": 4
+          }
+        },
+        {
+          "name": "Navy",
+          "image": "sweater-navy",
+          "stock": {
+            "S": 6,
+            "M": 11,
+            "L": 10,
+            "XL": 4
+          }
+        }
+      ]
+    },
+    {
+      "code": "LS",
+      "category": "Tailoring",
+      "department": "Men",
+      "title": "Relaxed Linen Shirt",
+      "slug": "relaxed-linen-shirt",
+      "priceMinor": 480000,
+      "description": "A long-sleeved linen shirt with a soft collar and curved hem. A little extra room through the chest makes it easy to wear over a tee.",
+      "colors": [
+        {
+          "name": "Ivory",
+          "image": "piece2",
+          "stock": {
+            "S": 7,
+            "M": 10,
+            "L": 10,
+            "XL": 5
+          }
+        },
+        {
+          "name": "Sky",
+          "image": "shirt-sky",
+          "stock": {
+            "S": 7,
+            "M": 10,
+            "L": 8,
+            "XL": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": "WT",
+      "category": "Essentials",
+      "department": "Women",
+      "title": "Wide-Leg Trousers",
+      "slug": "wide-leg-trousers",
+      "priceMinor": 720000,
+      "description": "A high waist and soft front pleats give these trousers a long, fluid line. Finish the look with a tucked tee or a fine knit.",
+      "colors": [
+        {
+          "name": "Sand",
+          "image": "piece3",
+          "stock": {
+            "S": 8,
+            "M": 9,
+            "L": 8,
+            "XL": 6
+          }
+        },
+        {
+          "name": "Charcoal",
+          "image": "trousers-charcoal",
+          "stock": {
+            "S": 8,
+            "M": 9,
+            "L": 9,
+            "XL": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": "BJ",
+      "category": "Outerwear",
+      "department": "Men",
+      "title": "City Bomber Jacket",
+      "slug": "city-bomber-jacket",
+      "priceMinor": 980000,
+      "description": "An easy blouson shape with a front zip, slanted pockets and ribbed edges. Cut to sit just at the hip.",
+      "colors": [
+        {
+          "name": "Olive",
+          "image": "bomber-olive",
+          "stock": {
+            "S": 9,
+            "M": 12,
+            "L": 9,
+            "XL": 3
+          }
+        },
+        {
+          "name": "Black",
+          "image": "bomber-black",
+          "stock": {
+            "S": 9,
+            "M": 12,
+            "L": 10,
+            "XL": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": "VC",
+      "category": "Knitwear",
+      "department": "Women",
+      "title": "Soft V-Neck Cardigan",
+      "slug": "soft-v-neck-cardigan",
+      "priceMinor": 590000,
+      "description": "A gently dropped shoulder and a deep V-neck frame this button-front cardigan. Button it up as a top or wear it loose over a tank.",
+      "colors": [
+        {
+          "name": "Burgundy",
+          "image": "cardigan-burgundy",
+          "stock": {
+            "S": 5,
+            "M": 11,
+            "L": 10,
+            "XL": 4
+          }
+        },
+        {
+          "name": "Cream",
+          "image": "cardigan-cream",
+          "stock": {
+            "S": 5,
+            "M": 11,
+            "L": 8,
+            "XL": 4
+          }
+        }
+      ]
+    },
+    {
+      "code": "SB",
+      "category": "Tailoring",
+      "department": "Men",
+      "title": "Single-Breasted Blazer",
+      "slug": "single-breasted-blazer",
+      "priceMinor": 1490000,
+      "description": "Cut with a lightly shaped waist, classic notch lapels and a two-button front. Flap pockets keep the silhouette clean.",
+      "colors": [
+        {
+          "name": "Navy",
+          "image": "blazer-navy",
+          "stock": {
+            "S": 6,
+            "M": 10,
+            "L": 8,
+            "XL": 5
+          }
+        },
+        {
+          "name": "Taupe",
+          "image": "blazer-taupe",
+          "stock": {
+            "S": 6,
+            "M": 10,
+            "L": 9,
+            "XL": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": "CT",
+      "category": "Essentials",
+      "department": "Men",
+      "title": "Heavyweight Crew Tee",
+      "slug": "heavyweight-crew-tee",
+      "priceMinor": 245000,
+      "description": "A substantial cotton jersey tee with a close ribbed neckline. The sleeves fall just above the elbow for a roomy, straight fit.",
+      "colors": [
+        {
+          "name": "White",
+          "image": "tee-white",
+          "stock": {
+            "S": 7,
+            "M": 9,
+            "L": 9,
+            "XL": 6
+          }
+        },
+        {
+          "name": "Charcoal",
+          "image": "tee-charcoal",
+          "stock": {
+            "S": 7,
+            "M": 9,
+            "L": 10,
+            "XL": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": "DJ",
+      "category": "Outerwear",
+      "department": "Women",
+      "title": "Cropped Denim Jacket",
+      "slug": "cropped-denim-jacket",
+      "priceMinor": 850000,
+      "description": "A short, straight jacket with metal buttons, twin chest pockets and contrast seams. The cropped length works well with a high waist.",
+      "colors": [
+        {
+          "name": "Blue",
+          "image": "denim-blue",
+          "stock": {
+            "S": 8,
+            "M": 12,
+            "L": 10,
+            "XL": 3
+          }
+        },
+        {
+          "name": "Ecru",
+          "image": "denim-ecru",
+          "stock": {
+            "S": 8,
+            "M": 12,
+            "L": 8,
+            "XL": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": "KP",
+      "category": "Knitwear",
+      "department": "Men",
+      "title": "Open-Collar Knit Polo",
+      "slug": "open-collar-knit-polo",
+      "priceMinor": 535000,
+      "description": "A fine short-sleeved knit with a buttonless collar and a ribbed waistband. Style it with pleated chinos and loafers.",
+      "colors": [
+        {
+          "name": "Espresso",
+          "image": "polo-espresso",
+          "stock": {
+            "S": 9,
+            "M": 11,
+            "L": 8,
+            "XL": 4
+          }
+        },
+        {
+          "name": "Sage",
+          "image": "polo-sage",
+          "stock": {
+            "S": 9,
+            "M": 11,
+            "L": 9,
+            "XL": 4
+          }
+        }
+      ]
+    },
+    {
+      "code": "WV",
+      "category": "Tailoring",
+      "department": "Women",
+      "title": "Sculpted Waistcoat",
+      "slug": "sculpted-waistcoat",
+      "priceMinor": 680000,
+      "description": "Shaped seams meet a pointed hem on this sleeveless, four-button waistcoat. Wear alone or over a crisp cotton shirt.",
+      "colors": [
+        {
+          "name": "Ivory",
+          "image": "waistcoat-ivory",
+          "stock": {
+            "S": 5,
+            "M": 10,
+            "L": 9,
+            "XL": 5
+          }
+        },
+        {
+          "name": "Black",
+          "image": "waistcoat-black",
+          "stock": {
+            "S": 5,
+            "M": 10,
+            "L": 10,
+            "XL": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": "MD",
+      "category": "Essentials",
+      "department": "Women",
+      "title": "Square-Neck Midi Dress",
+      "slug": "square-neck-midi-dress",
+      "priceMinor": 895000,
+      "description": "Wide straps frame a square neckline above a fitted waist. A softly flared skirt gives this midi dress room to move.",
+      "colors": [
+        {
+          "name": "Sage",
+          "image": "dress-sage",
+          "stock": {
+            "S": 6,
+            "M": 9,
+            "L": 10,
+            "XL": 6
+          }
+        },
+        {
+          "name": "Burgundy",
+          "image": "dress-burgundy",
+          "stock": {
+            "S": 6,
+            "M": 9,
+            "L": 8,
+            "XL": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": "OS",
+      "category": "Outerwear",
+      "department": "Men",
+      "title": "Brushed Overshirt",
+      "slug": "brushed-overshirt",
+      "priceMinor": 795000,
+      "description": "A brushed outer layer with a neat point collar and two flap pockets. Cut with enough room to wear over a long-sleeved tee.",
+      "colors": [
+        {
+          "name": "Taupe",
+          "image": "overshirt-taupe",
+          "stock": {
+            "S": 7,
+            "M": 12,
+            "L": 8,
+            "XL": 3
+          }
+        },
+        {
+          "name": "Charcoal",
+          "image": "overshirt-charcoal",
+          "stock": {
+            "S": 7,
+            "M": 12,
+            "L": 9,
+            "XL": 0
+          }
+        }
+      ]
+    },
+    {
+      "code": "HZ",
+      "category": "Knitwear",
+      "department": "Men",
+      "title": "Half-Zip Sweater",
+      "slug": "half-zip-sweater",
+      "priceMinor": 690000,
+      "description": "A textured pullover with a high ribbed neck and a short metal zip. Turn down the collar or zip it up on cooler days.",
+      "colors": [
+        {
+          "name": "Navy",
+          "image": "halfzip-navy",
+          "stock": {
+            "S": 8,
+            "M": 11,
+            "L": 9,
+            "XL": 4
+          }
+        },
+        {
+          "name": "Oat",
+          "image": "halfzip-oat",
+          "stock": {
+            "S": 8,
+            "M": 11,
+            "L": 10,
+            "XL": 4
+          }
+        }
+      ]
+    },
+    {
+      "code": "PC",
+      "category": "Tailoring",
+      "department": "Men",
+      "title": "Pleated Chinos",
+      "slug": "pleated-chinos",
+      "priceMinor": 625000,
+      "description": "Single pleats give these chinos room through the thigh before tapering gently to the hem. A pressed crease adds definition.",
+      "colors": [
+        {
+          "name": "Beige",
+          "image": "chinos-beige",
+          "stock": {
+            "S": 9,
+            "M": 10,
+            "L": 10,
+            "XL": 5
+          }
+        },
+        {
+          "name": "Navy",
+          "image": "chinos-navy",
+          "stock": {
+            "S": 9,
+            "M": 10,
+            "L": 8,
+            "XL": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": "PH",
+      "category": "Essentials",
+      "department": "Women",
+      "title": "Relaxed Pullover Hoodie",
+      "slug": "relaxed-pullover-hoodie",
+      "priceMinor": 495000,
+      "description": "A roomy hood, dropped sleeves and a deep front pocket give this sweatshirt an easy fit. Finished with ribbing at the cuffs and waist.",
+      "colors": [
+        {
+          "name": "Charcoal",
+          "image": "hoodie-charcoal",
+          "stock": {
+            "S": 5,
+            "M": 9,
+            "L": 8,
+            "XL": 6
+          }
+        },
+        {
+          "name": "Forest",
+          "image": "hoodie-forest",
+          "stock": {
+            "S": 5,
+            "M": 9,
+            "L": 9,
+            "XL": 6
+          }
+        }
+      ]
+    }
+  ]
+}

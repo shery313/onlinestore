@@ -1,0 +1,51 @@
+name: Foundation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.8.0
+      - name: Initialize disposable local project
+        run: test -f supabase/config.toml || supabase init --yes
+      - run: supabase db start
+      - run: supabase db reset --local --no-seed
+      - run: supabase test db
+      - run: node tests/database/native-races.mjs
+        env:
+          FIXTURE_RUNNER: ${{ runner.environment }}
+      - if: always()
+        run: supabase stop --no-backup
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run test:offline
+      - run: npm ci --prefix tests/database --ignore-scripts
+      - run: npm ci
+      - run: npm run test:restore -- --baseline
+      - run: node tests/database/garments.test.mjs
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:integration
+      - run: npm run build
+      - run: node tests/offline/seo.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:e2e -- tests/e2e/checkout.spec.ts --workers=1
+        env:
+          COD_PREVIEW: '1'
+      - run: npm run test:e2e -- tests/e2e/garments.spec.ts --workers=1
+        env:
+          GARMENTS_PREVIEW: '1'

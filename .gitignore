@@ -1,0 +1,16 @@
+﻿node_modules/
+.next/
+.env.local
+.env.*.local
+coverage/
+playwright-report/
+test-results/
+.verification/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+Store_Windows_Setup_Kit*/
+supabase/.temp/
+supabase/.branches/

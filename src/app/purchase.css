@@ -1,0 +1,316 @@
+/* A single offer, shared between the campaign and the product detail. */
+.announcement:has(.offer-banner) {
+  padding-block: 0;
+  letter-spacing: 0.08em;
+}
+.offer-banner,
+.product-offer,
+.offer-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+.offer-banner,
+.product-offer {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.preview-label {
+  border-right: 1px solid #827a71;
+  padding-right: 0.8rem;
+  color: #e4c8ae;
+}
+.offer-code {
+  position: relative;
+  min-height: 40px;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.offer-code > span:first-child {
+  user-select: all;
+}
+.offer-code [role="status"]:not(:empty) {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  right: 0;
+  padding: 0.45rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.offer-code:focus-visible {
+  outline-offset: -2px;
+}
+.product-offer {
+  justify-content: flex-start;
+  font: 400 0.86rem/1.4 var(--fashion-sans);
+  color: var(--accent);
+  padding: 0.65rem 0;
+}
+.product-offer .offer-code {
+  margin-left: auto;
+}
+.bag-summary {
+  align-self: start;
+  min-width: 0;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.bag-summary .editorial-button {
+  text-decoration: none;
+  font-size: 0.72rem;
+  padding-inline: 0.85rem;
+  margin-top: 1.25rem;
+  width: 100%;
+}
+.bag-totals > div,
+.discounted-total,
+.purchase-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+.bag-totals {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid #cdc4b7;
+}
+.bag-totals dd {
+  font-weight: 600;
+}
+.coupon-summary .coupon-entry {
+  display: block;
+  margin-top: 1rem;
+}
+.coupon-entry label {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+.coupon-entry > div {
+  display: flex;
+  min-height: 48px;
+}
+.coupon-entry input,
+.purchase .coupon-entry input {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  border: 1px solid #8c8073;
+  border-right: 0;
+  padding: 0.65rem;
+  background: var(--paper);
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+.coupon-entry input::placeholder {
+  text-transform: none;
+  color: #65594f;
+  font-size: 0.9rem;
+}
+.coupon-entry button {
+  background: var(--ink);
+  color: var(--paper);
+  justify-content: center;
+  padding-inline: 1rem;
+  text-decoration: none;
+  outline-color: var(--ink);
+}
+.coupon-entry button:hover {
+  background: var(--accent);
+}
+.coupon-summary button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.coupon-summary .coupon-suggest,
+.coupon-summary .coupon-current {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  margin-top: 0.35rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+.coupon-summary :is(.coupon-suggest, .coupon-current) button {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  text-decoration: underline;
+  font-weight: 600;
+  font-size: inherit;
+}
+.coupon-summary .coupon-current {
+  color: #32553e;
+  padding: 0.5rem 0;
+}
+.coupon-current > span {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  gap: 0.4rem;
+}
+.coupon-saving {
+  color: #32553e;
+}
+.discounted-total {
+  padding-top: 1rem;
+  border-top: 1px solid #cdc4b7;
+  font-size: 1.04rem;
+}
+.shipping-note,
+.offer-shortfall {
+  font-size: 0.83rem;
+  color: #60574e;
+  margin-top: 0.6rem;
+}
+.coupon-summary [role="alert"] {
+  font-size: 0.9rem;
+  color: #852f23;
+  margin-block: 0.6rem;
+}
+.identity.purchase {
+  max-width: 74rem;
+  padding: 1rem var(--gutter) 4rem;
+}
+.purchase-nav {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.8rem;
+  font-size: 0.85rem;
+}
+.purchase-nav .wordmark {
+  text-decoration: none;
+}
+.purchase > section {
+  background: transparent;
+  padding: 0;
+}
+.purchase [role="note"] {
+  color: var(--accent);
+  font-size: 0.87rem;
+  margin-block: 0.75rem 1.25rem;
+}
+.purchase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-block: 2rem;
+}
+.purchase .delivery-fields {
+  margin: 0;
+  align-content: start;
+}
+.purchase .delivery-fields label {
+  font-size: 0.875rem;
+}
+.purchase .delivery-fields input {
+  border-color: #887b6e;
+  padding: 0.65rem 0.8rem;
+  font-size: 1rem;
+}
+.purchase form h2,
+.purchase-complete h2 {
+  font: 400 1.8rem/1.1 var(--fashion-serif);
+  margin: 0;
+}
+.checkout-summary {
+  padding: clamp(1.2rem, 2.5vw, 2.25rem);
+  background: var(--wash);
+}
+.checkout-summary li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #cdc4b7;
+  padding-block: 0.9rem;
+}
+.checkout-thumb {
+  flex: 0 0 4.5rem;
+}
+.purchase-review,
+.purchase-complete {
+  max-width: 42rem;
+  padding: clamp(1.2rem, 3.75vw, 3.5rem);
+  background: var(--wash);
+}
+.purchase-review dl {
+  font-variant-numeric: tabular-nums;
+}
+.purchase-review button[value="edit"] {
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+}
+.purchase-complete {
+  display: grid;
+  gap: 0.75rem;
+}
+.purchase-complete svg {
+  color: #32553e;
+}
+@media (min-width: 900px) {
+  .purchase .delivery-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .delivery-fields
+    > :is(
+      h2,
+      button,
+      label:has([name="address_line"], [name="email"], [name="notes"])
+    ) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .purchase-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .checkout-summary {
+    grid-row: 1;
+  }
+}
+@media (max-width: 460px) {
+  .offer-banner {
+    font-size: 0.61rem;
+    column-gap: 0.45rem;
+    letter-spacing: 0.02em;
+  }
+  .offer-code {
+    font-size: 0.67rem;
+    gap: 0.25rem;
+  }
+  .preview-label {
+    padding-right: 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coupon-current,
+  .discounted-total,
+  .purchase-complete,
+  .purchase-review,
+  .offer-code [role="status"]:not(:empty) {
+    animation: purchase-in 0.26s ease-out;
+  }
+  @keyframes purchase-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
